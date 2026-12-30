@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Data and Stellar integration
+
+The app reads and writes through its own API routes (`/api/rules`, `/api/watchlist`, `/api/channels`, `/api/events`). Data is stored in `.data/db.json`; set `NOTIFY_CHAIN_DATA_DIR` to change the folder.
+
+- **Demo mode** (default): starts from the sample data in `src/lib/mock-data.ts`.
+- **Live mode**: set `NEXT_PUBLIC_NOTIFY_CHAIN_CONTRACT_ID` (and optionally `NEXT_PUBLIC_STELLAR_RPC_URL`, default testnet) in `.env.local`. The event feed then comes from Soroban RPC for that contract and any active Stellar contracts on the watchlist. Rules match on contract and event name only; conditions are not evaluated and nothing is delivered yet.
+
+The API has **no authentication**, and the file store needs a single server with a writable disk. Do not expose it publicly as is.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

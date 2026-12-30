@@ -81,6 +81,7 @@ const statusTone: Record<EventStatus, "success" | "pending" | "danger"> = {
   delivered: "success",
   pending: "pending",
   failed: "danger",
+  expired: "danger",
 };
 
 // ---------------------------------------------------------------------------

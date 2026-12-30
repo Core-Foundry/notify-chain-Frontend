@@ -66,9 +66,6 @@ export const useAppStore = create<AppStore>()(
           notificationsEnabled: state.notificationsEnabled,
           soundEnabled: state.soundEnabled,
           columnVisibility: state.columnVisibility,
-          channels: state.channels,
-          rules: state.rules,
-          watchlist: state.watchlist,
         }),
       }
     ),

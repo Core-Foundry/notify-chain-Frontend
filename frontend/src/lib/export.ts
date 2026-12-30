@@ -1,7 +1,6 @@
 "use client";
 
 import { useData, useUIState } from "@/src/store";
-import { events } from "./mock-data";
 import type { ExportFormat, ExportJob } from "@/src/store/types";
 import { useCallback } from "react";
 
@@ -65,7 +64,7 @@ function flattenObject(obj: any, prefix = ""): any {
 }
 
 export function useExport() {
-  const { channels, rules, watchlist } = useData();
+  const { channels, rules, watchlist, events } = useData();
   const { startExport, updateExportProgress, updateExportStatus } = useUIState();
 
   const exportData = useCallback(
@@ -138,7 +137,7 @@ export function useExport() {
         );
       }
     },
-    [channels, rules, watchlist, startExport, updateExportProgress, updateExportStatus]
+    [channels, rules, watchlist, events, startExport, updateExportProgress, updateExportStatus]
   );
 
   return { exportData };

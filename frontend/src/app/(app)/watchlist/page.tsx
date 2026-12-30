@@ -262,7 +262,7 @@ export default function WatchlistPage() {
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent onClose={() => setIsDialogOpen(false)}>
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Contract to Watchlist</DialogTitle>
             <DialogDescription>

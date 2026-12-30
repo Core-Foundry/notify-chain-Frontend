@@ -6,8 +6,15 @@ import {
   type CreateChannelResponse,
 } from "@/src/lib/channel-integrations";
 import type { NotificationChannel } from "@/src/lib/mock-data";
+import { readDb, updateDb } from "@/src/lib/server/db";
 
 const SIMULATED_LATENCY_MS = 400;
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  return NextResponse.json((await readDb()).channels);
+}
 
 export async function POST(request: Request) {
   try {
@@ -26,6 +33,9 @@ export async function POST(request: Request) {
       successRate: 100,
       lastDelivery: null,
     };
+
+    // Only the public fields are stored; bot tokens and signing secrets are not.
+    await updateDb((db) => db.channels.push(channel));
 
     const responseBody: CreateChannelResponse = { channel };
 

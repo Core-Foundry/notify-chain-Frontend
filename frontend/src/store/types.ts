@@ -125,9 +125,14 @@ export interface DataState {
   rules: NotificationRule[];
   watchlist: WatchedContract[];
   events: ChainEvent[];
+  /** Where events came from; null until the first load. */
+  eventSource: 'demo' | 'stellar' | 'error' | null;
 }
 
 export interface DataActions {
+  loadData: () => Promise<void>;
+  loadEvents: () => Promise<void>;
+
   // Channels actions
   updateChannel: (id: string, updates: Partial<NotificationChannel>) => void;
   toggleChannel: (id: string) => void;

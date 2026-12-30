@@ -105,6 +105,11 @@ export default function DashboardPage() {
   const setChain = useUIState((state) => state.setDashboardChainFilter);
   const setQuery = useUIState((state) => state.setDashboardSearchQuery);
   const events = useData((state) => state.events);
+  const eventSource = useData((state) => state.eventSource);
+  const activeRules = useData(
+    (state) => state.rules.filter((r) => r.status === "active").length
+  );
+  const watchedContracts = useData((state) => state.watchlist.length);
 
   const savePreset = useUIState((state) => state.saveDashboardFilterPreset);
   const updatePreset = useUIState((state) => state.updateDashboardFilterPreset);
@@ -215,6 +220,9 @@ export default function DashboardPage() {
       />
 
       <div className="flex-1 space-y-6 p-4 md:p-6">
+        <p className="text-xs text-muted-foreground">
+          Event counts, delivery metrics and charts show sample data.
+        </p>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard
             label="Events today"
@@ -232,9 +240,9 @@ export default function DashboardPage() {
           />
           <StatCard
             label="Active rules"
-            value={String(dashboardStats.activeRules)}
+            value={String(activeRules)}
             icon={Radio}
-            hint={`${dashboardStats.watchedContracts} contracts watched`}
+            hint={`${watchedContracts} contracts watched`}
             metric="active-rules"
           />
           <StatCard
@@ -287,7 +295,19 @@ export default function DashboardPage() {
             <div className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-medium">Recent events</h2>
-                <StatusBadge tone="success" label="live" pulse />
+                <StatusBadge
+                  tone={eventSource === "stellar" ? "success" : "muted"}
+                  label={
+                    eventSource === "stellar"
+                      ? "live"
+                      : eventSource === "demo"
+                        ? "demo data"
+                        : eventSource === "error"
+                          ? "unavailable"
+                          : "loading"
+                  }
+                  pulse={eventSource === "stellar"}
+                />
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <ExportMenu dataType="events" />

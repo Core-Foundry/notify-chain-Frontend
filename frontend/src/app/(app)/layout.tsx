@@ -1,6 +1,7 @@
 import { Sidebar } from "@/src/components/dashboard/sidebar";
 import { MobileNav } from "@/src/components/dashboard/mobile-nav";
 import { ExportProgressContainer } from "@/src/components/export-progress";
+import { DataSync } from "@/src/components/data-sync";
 
 export default function AppLayout({
   children,
@@ -15,6 +16,7 @@ export default function AppLayout({
       </div>
       <MobileNav />
       <ExportProgressContainer />
+      <DataSync />
     </div>
   );
 }
