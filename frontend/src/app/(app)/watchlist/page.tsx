@@ -18,6 +18,7 @@ import {
   type WatchedContract,
   type Chain,
 } from "@/src/lib/mock-data";
+import { STELLAR_CONTRACT_ID_PATTERN } from "@/src/lib/soroban";
 import {
   Dialog,
   DialogContent,
@@ -262,7 +263,7 @@ export default function WatchlistPage() {
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent onClose={() => setIsDialogOpen(false)}>
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Add Contract to Watchlist</DialogTitle>
             <DialogDescription>
@@ -290,7 +291,9 @@ export default function WatchlistPage() {
                 id="address"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                placeholder="0x..."
+                placeholder={formData.chain === "Stellar" ? "C..." : "0x..."}
+                pattern={formData.chain === "Stellar" ? STELLAR_CONTRACT_ID_PATTERN : undefined}
+                title={formData.chain === "Stellar" ? "A 56-character Stellar contract ID starting with C" : undefined}
                 required
               />
             </div>

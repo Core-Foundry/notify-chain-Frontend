@@ -20,6 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Live Soroban events
+
+The dashboard shows sample events until you add a contract to the Watchlist with
+chain **Stellar** and its contract ID (`C...`). It then polls Soroban RPC every
+30 seconds for that contract's events from about the last 24 hours (up to 100).
+
+Testnet is used by default. To use another RPC endpoint, set this in `.env.local`:
+
+```bash
+NEXT_PUBLIC_SOROBAN_RPC_URL=https://soroban-testnet.stellar.org
+```
+
+Rules and channels have no backend API yet; they are saved in the browser's
+`localStorage`, as is the watchlist.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

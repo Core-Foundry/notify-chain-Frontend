@@ -1,7 +1,7 @@
 "use client";
 
 import { useData, useUIState } from "@/src/store";
-import { events } from "./mock-data";
+import { fetchContractEvents, stellarContracts } from "./soroban";
 import type { ExportFormat, ExportJob } from "@/src/store/types";
 import { useCallback } from "react";
 
@@ -65,7 +65,7 @@ function flattenObject(obj: any, prefix = ""): any {
 }
 
 export function useExport() {
-  const { channels, rules, watchlist } = useData();
+  const { channels, rules, watchlist, events } = useData();
   const { startExport, updateExportProgress, updateExportStatus } = useUIState();
 
   const exportData = useCallback(
@@ -75,7 +75,28 @@ export function useExport() {
       // Get data based on type
       switch (dataType) {
         case "events":
-          data = events;
+          // Match the dashboard: live events once a Stellar contract is watched.
+          const contracts = stellarContracts(watchlist);
+          if (contracts.length === 0) {
+            data = events;
+            break;
+          }
+          try {
+            data = await fetchContractEvents(contracts);
+          } catch (error) {
+            const jobId = startExport({
+              status: "preparing",
+              format,
+              dataType,
+              totalItems: 0,
+            });
+            updateExportStatus(
+              jobId,
+              "failed",
+              error instanceof Error ? error.message : "Export failed"
+            );
+            return;
+          }
           break;
         case "rules":
           data = rules;
@@ -138,7 +159,7 @@ export function useExport() {
         );
       }
     },
-    [channels, rules, watchlist, startExport, updateExportProgress, updateExportStatus]
+    [channels, rules, watchlist, events, startExport, updateExportProgress, updateExportStatus]
   );
 
   return { exportData };
