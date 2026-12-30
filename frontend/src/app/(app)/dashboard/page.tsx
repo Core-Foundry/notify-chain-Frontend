@@ -26,6 +26,7 @@ import { FilterChipGroup } from "@/src/components/dashboard/filter-chip-group";
 import { DeliveryTrendsChart } from "@/src/components/dashboard/delivery-trends-chart";
 import { useUIState, useData, usePreferences } from "@/src/store";
 import { useKeyboardList } from "@/src/lib/use-keyboard-list";
+import { useEvents } from "@/src/lib/use-events";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { ExportMenu } from "@/src/components/export-menu";
@@ -48,6 +49,7 @@ const statusTone: Record<EventStatus, "success" | "pending" | "danger"> = {
   pending: "pending",
   failed: "danger",
   expired: "danger",
+  captured: "success",
 };
 
 const chainFilters = ["All", ...CHAINS] as const;
@@ -104,7 +106,10 @@ export default function DashboardPage() {
   const presets = useUIState((state) => state.dashboardFilterPresets);
   const setChain = useUIState((state) => state.setDashboardChainFilter);
   const setQuery = useUIState((state) => state.setDashboardSearchQuery);
-  const events = useData((state) => state.events);
+  const { events, isLive, isLoading, error } = useEvents();
+  const rules = useData((state) => state.rules);
+  const watchlist = useData((state) => state.watchlist);
+  const activeRules = rules.filter((r) => r.status === "active").length;
 
   const savePreset = useUIState((state) => state.saveDashboardFilterPreset);
   const updatePreset = useUIState((state) => state.updateDashboardFilterPreset);
@@ -232,9 +237,9 @@ export default function DashboardPage() {
           />
           <StatCard
             label="Active rules"
-            value={String(dashboardStats.activeRules)}
+            value={String(activeRules)}
             icon={Radio}
-            hint={`${dashboardStats.watchedContracts} contracts watched`}
+            hint={`${watchlist.length} contracts watched`}
             metric="active-rules"
           />
           <StatCard
@@ -287,7 +292,15 @@ export default function DashboardPage() {
             <div className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-medium">Recent events</h2>
-                <StatusBadge tone="success" label="live" pulse />
+                {isLive ? (
+                  <StatusBadge
+                    tone={error ? "danger" : "success"}
+                    label={error ? "offline" : "live"}
+                    pulse={!error}
+                  />
+                ) : (
+                  <StatusBadge tone="muted" label="sample data" />
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <ExportMenu dataType="events" />
@@ -329,6 +342,12 @@ export default function DashboardPage() {
                 <FilterChipGroup />
               </Suspense>
             </div>
+
+            {error && (
+              <p role="alert" className="border-b border-border px-5 py-3 text-xs text-destructive">
+                Could not load Soroban events: {error}
+              </p>
+            )}
 
             {/* Column headers */}
             <div
@@ -435,7 +454,11 @@ export default function DashboardPage() {
 
             {filtered.length === 0 && (
               <div className="px-5 py-16 text-center text-sm text-muted-foreground">
-                No events match your filters.
+                {isLoading
+                  ? "Loading events from Soroban..."
+                  : isLive && events.length === 0
+                    ? "No events from your Stellar contracts in the last 24 hours."
+                    : "No events match your filters."}
               </div>
             )}
           </div>

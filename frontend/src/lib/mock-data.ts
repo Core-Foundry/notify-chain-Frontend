@@ -1,9 +1,10 @@
 // Mock data layer for Notify-Chain.
 // All data is in-memory and stands in for the off-chain helper API.
 
-export type Chain = "Ethereum" | "Base" | "Arbitrum" | "Optimism" | "Polygon";
+export type Chain = "Ethereum" | "Base" | "Arbitrum" | "Optimism" | "Polygon" | "Stellar";
 
-export type EventStatus = "delivered" | "pending" | "failed" | "expired";
+// "captured": read from chain, with no notification delivery recorded.
+export type EventStatus = "delivered" | "pending" | "failed" | "expired" | "captured";
 
 export type ChannelType = "webhook" | "email" | "telegram" | "discord";
 
@@ -90,6 +91,7 @@ export const CHAINS: Chain[] = [
   "Arbitrum",
   "Optimism",
   "Polygon",
+  "Stellar",
 ];
 
 export const chainColors: Record<Chain, string> = {
@@ -98,6 +100,7 @@ export const chainColors: Record<Chain, string> = {
   Arbitrum: "#5fb3f3",
   Optimism: "#f0506e",
   Polygon: "#9b7cff",
+  Stellar: "#2dd4bf",
 };
 
 export const events: ChainEvent[] = [

@@ -185,7 +185,7 @@ function NewRuleForm({ onClose }: { onClose: () => void }) {
       description: `Monitor ${eventSignature} on ${contract}`,
       contract: contract.trim(),
       eventSignature: eventSignature.trim(),
-      chain: "ethereum",
+      chain: "Ethereum",
       condition: condition.trim(),
       channels: selected,
       status: "active",

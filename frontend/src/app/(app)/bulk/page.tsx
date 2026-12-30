@@ -272,7 +272,7 @@ export default function BulkPage() {
               </div>
             </div>
           ) : (
-            {/* ── Composer form ─────────────────────────────────── */}
+            // ── Composer form ───────────────────────────────────
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
               {/* Message content */}
               <section className="rounded-xl border border-border bg-card p-5 space-y-4">
