@@ -20,6 +20,9 @@
 # production
 /build
 
+# saved channels, rules and watchlist
+/.data/
+
 # misc
 .DS_Store
 *.pem

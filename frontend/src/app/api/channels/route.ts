@@ -5,6 +5,7 @@ import {
   parseCreateChannelRequest,
   type CreateChannelResponse,
 } from "@/src/lib/channel-integrations";
+import { createItem } from "@/src/lib/server-store";
 import type { NotificationChannel } from "@/src/lib/mock-data";
 
 const SIMULATED_LATENCY_MS = 400;
@@ -26,6 +27,10 @@ export async function POST(request: Request) {
       successRate: 100,
       lastDelivery: null,
     };
+
+    if (!createItem("channels", channel)) {
+      throw new Error("Unable to save the notification channel.");
+    }
 
     const responseBody: CreateChannelResponse = { channel };
 

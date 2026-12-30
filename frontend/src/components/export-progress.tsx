@@ -4,7 +4,7 @@ import { X, Download, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Card, CardContent } from "@/src/components/ui/card";
 import { Badge } from "@/src/components/ui/badge";
-import { useStore } from "@/src/store";
+import { useAppStore } from "@/src/store";
 import { cn } from "@/src/lib/utils";
 import type { ExportJob } from "@/src/store/types";
 
@@ -60,7 +60,7 @@ function getDataTypeText(dataType: ExportJob["dataType"]) {
 }
 
 function ExportProgressItem({ job }: { job: ExportJob }) {
-  const { removeExportJob } = useStore();
+  const removeExportJob = useAppStore((state) => state.removeExportJob);
 
   const handleDownload = () => {
     if (job.downloadUrl) {
@@ -141,7 +141,7 @@ function ExportProgressItem({ job }: { job: ExportJob }) {
 }
 
 export function ExportProgressContainer() {
-  const { exportJobs } = useStore();
+  const exportJobs = useAppStore((state) => state.exportJobs);
 
   if (exportJobs.length === 0) return null;
 

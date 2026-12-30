@@ -1,7 +1,7 @@
 // Mock data layer for Notify-Chain.
 // All data is in-memory and stands in for the off-chain helper API.
 
-export type Chain = "Ethereum" | "Base" | "Arbitrum" | "Optimism" | "Polygon";
+export type Chain = "Ethereum" | "Base" | "Arbitrum" | "Optimism" | "Polygon" | "Stellar";
 
 export type EventStatus = "delivered" | "pending" | "failed" | "expired";
 
@@ -90,6 +90,7 @@ export const CHAINS: Chain[] = [
   "Arbitrum",
   "Optimism",
   "Polygon",
+  "Stellar",
 ];
 
 export const chainColors: Record<Chain, string> = {
@@ -98,6 +99,7 @@ export const chainColors: Record<Chain, string> = {
   Arbitrum: "#5fb3f3",
   Optimism: "#f0506e",
   Polygon: "#9b7cff",
+  Stellar: "#14b8a6",
 };
 
 export const events: ChainEvent[] = [

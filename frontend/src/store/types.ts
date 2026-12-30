@@ -128,6 +128,9 @@ export interface DataState {
 }
 
 export interface DataActions {
+  /** Replace channels, rules and watchlist with what the API has saved. */
+  loadData: () => Promise<void>;
+
   // Channels actions
   updateChannel: (id: string, updates: Partial<NotificationChannel>) => void;
   toggleChannel: (id: string) => void;

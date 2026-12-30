@@ -105,6 +105,10 @@ export default function DashboardPage() {
   const setChain = useUIState((state) => state.setDashboardChainFilter);
   const setQuery = useUIState((state) => state.setDashboardSearchQuery);
   const events = useData((state) => state.events);
+  const activeRules = useData(
+    (state) => state.rules.filter((r) => r.status === "active").length
+  );
+  const watchedContracts = useData((state) => state.watchlist.length);
 
   const savePreset = useUIState((state) => state.saveDashboardFilterPreset);
   const updatePreset = useUIState((state) => state.updateDashboardFilterPreset);
@@ -232,9 +236,9 @@ export default function DashboardPage() {
           />
           <StatCard
             label="Active rules"
-            value={String(dashboardStats.activeRules)}
+            value={String(activeRules)}
             icon={Radio}
-            hint={`${dashboardStats.watchedContracts} contracts watched`}
+            hint={`${watchedContracts} contracts watched`}
             metric="active-rules"
           />
           <StatCard
